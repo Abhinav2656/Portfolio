@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
         try {
             // Send the data to your local Node.js / Express server
-            const response = await fetch("https://portfolio-backend-server-yz43.onrender.com", {
+            const response = await fetch("https://portfolio-backend-server-yz43.onrender.com/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(data)
