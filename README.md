@@ -74,11 +74,6 @@ portfolio-website/
 
 ---
 
-## 📸 Preview
-
-> _(Insert a few screenshots or a GIF of the website here)_
-
----
 
 ## 🧠 Credits & Libraries
 
