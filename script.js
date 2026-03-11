@@ -112,68 +112,72 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Form submission handling
-    const contactForm = document.querySelector('.contact-form form');
+    // ==========================================
+    // Form submission handling (Express Backend)
+    // ==========================================
+    const contactForm = document.getElementById('contactForm');
     const popupModal = document.getElementById('popup-modal');
     const popupMessage = document.getElementById('popup-message');
     const closePopup = document.querySelector('.close-popup');
     
     if (contactForm) {
-      const emailField = document.getElementById('email');
-      const replyToField = document.getElementById('replyTo');
-      const messageField = document.getElementById('message');
-      const subjectField = document.getElementById('dynamicSubject');
+      contactForm.addEventListener('submit', async function (e) {
+        e.preventDefault(); // Stop the page from refreshing
     
-      // Sync email
-      emailField?.addEventListener('input', () => {
-        replyToField.value = emailField.value;
-      });
+        // Visual feedback: Change button text while sending
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.innerText;
+        submitBtn.innerText = 'Sending...';
+        submitBtn.disabled = true;
     
-      // Dynamic subject from message
-      messageField?.addEventListener('input', () => {
-        const msg = messageField.value;
-        const preview = msg.length > 60 ? msg.substring(0, 57) + '...' : msg;
-        subjectField.value = `New message: ${preview}`;
-      });
-    
-      contactForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-    
+        // Grab the exact data from the HTML form using the "name" attributes
         const formData = new FormData(contactForm);
+        const data = {
+            name: formData.get("name"),
+            email: formData.get("email"),
+            subject: formData.get("subject"),
+            message: formData.get("message")
+        };
     
-        fetch(contactForm.action, {
-          method: 'POST',
-          body: formData,
-          headers: { Accept: 'application/json' }
-        })
-        .then(response => {
-          if (response.ok) {
-            popupMessage.innerText = "✅ Thanks for your message! I'll get back to you soon.";
-            contactForm.reset();
-          } else {
-            popupMessage.innerText = "❌ Oops! Something went wrong. Please try again.";
-          }
-          popupModal.style.display = 'flex';
-        })
-        .catch(() => {
-          popupMessage.innerText = "❌ Network error. Please try again.";
-          popupModal.style.display = 'flex';
-        });
+        try {
+            // Send the data to your local Node.js / Express server
+            const response = await fetch("http://localhost:3000/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+    
+            if (response.ok) {
+                popupMessage.innerText = "✅ Thanks for your message! It was sent via Express.";
+                contactForm.reset(); // Clear the text boxes
+            } else {
+                popupMessage.innerText = "❌ Oops! Something went wrong on the server.";
+            }
+        } catch (error) {
+            console.error("Fetch error:", error);
+            popupMessage.innerText = "❌ Network error. Is your Express server running?";
+        } finally {
+            // Reset the button back to normal
+            submitBtn.innerText = originalBtnText;
+            submitBtn.disabled = false;
+            
+            // Show the popup notification
+            if (popupModal) popupModal.style.display = 'flex';
+            
+            // Auto-close the popup after 5 seconds
+            setTimeout(() => {
+                if (popupModal) popupModal.style.display = 'none';
+            }, 5000);
+        }
       });
     }
     
-    // Close modal on click
-    closePopup?.addEventListener('click', () => {
-      popupModal.style.display = 'none';
-    });
-    
-    // Optional: auto-close after 5s
-    setTimeout(() => {
-      popupModal.style.display = 'none';
-    }, 5000);
-    
-
-
+    // Close modal when clicking the 'X'
+    if (closePopup) {
+        closePopup.addEventListener('click', () => {
+            if (popupModal) popupModal.style.display = 'none';
+        });
+    }
     
     // Newsletter subscription handling
     const newsletterForm = document.querySelector('.newsletter-form');
@@ -228,11 +232,12 @@ document.addEventListener('DOMContentLoaded', function () {
       root.setAttribute('data-theme', 'light');
     }
   
-    themeToggleBtn.addEventListener('click', function () {
-      const currentTheme = root.getAttribute('data-theme');
-      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-    });
-  });
-  
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+            const currentTheme = root.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            root.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+    }
+});
