@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const nodemailer = require('nodemailer'); // 1. Import Nodemailer
@@ -11,7 +13,7 @@ const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
         user: 'abhinavpandey1037@gmail.com', // Your receiving email
-        pass: 'jvaqscxxmnyonkcp' // Do not put spaces here
+        pass: 'process.env.EMAIL_PASS' // Do not put spaces here
     }
 });
 
