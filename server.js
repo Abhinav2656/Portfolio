@@ -40,6 +40,8 @@ app.post('/api/contact', async (req, res) => {
     }
 });
 
-app.listen(3000, () => {
-    console.log(`🚀 Backend server running on http://localhost:3000`);
+// This tells Express: "Use Render's assigned port, or use 3000 if I'm on my laptop"
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`🚀 Backend server running on port ${PORT}`);
 });
