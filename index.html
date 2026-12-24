@@ -1,503 +1,294 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <title>Abhinav Pandey - Data Science Portfolio</title>
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Abhinav Pandey is a data science enthusiast and software developer building thoughtful machine learning, data, and web experiences.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Abhinav Pandey — Developer & Data Science Portfolio">
+    <meta property="og:description" content="Explore Abhinav Pandey's work in data science, machine learning, and software development.">
+    <meta property="og:url" content="https://portfolio-sepia-pi-85.vercel.app/">
+    <meta property="og:image" content="https://portfolio-sepia-pi-85.vercel.app/Self2.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#090b10">
+    <title>Abhinav Pandey — Developer &amp; Data Science Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 </head>
-<div id="popup-modal" class="popup-modal">
-    <div class="popup-content">
-      <span class="close-popup">&times;</span>
-      <p id="popup-message"></p>
-    </div>
-  </div>
-  
 <body>
-    <!-- Header Section -->
+    <div id="popup-modal" class="popup-modal" role="dialog" aria-modal="true" aria-live="polite" aria-labelledby="popup-message">
+        <div class="popup-content">
+            <button class="close-popup" type="button" aria-label="Close message">&times;</button>
+            <p id="popup-message"></p>
+        </div>
+    </div>
+
     <header>
-        <div class="container">
-            <div class="logo">AP</div>
-            <nav>
+        <div class="container header-inner">
+            <a class="logo" href="#home" aria-label="Abhinav Pandey home"><span>AP</span><span class="logo-dot">.</span></a>
+            <nav aria-label="Main navigation">
                 <ul>
-                    <li><a href="#home">Home</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#experience">Experience</a></li>
-                    <li><a href="#education">Education</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
-                <div class="mobile-menu-btn">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
+                <button class="mobile-menu-btn" type="button" aria-label="Open navigation" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </nav>
             <div class="theme-toggle">
-                <button id="theme-toggle-btn" aria-label="Toggle dark/light mode">
-                    <i class="fas fa-moon"></i>
-                    <i class="fas fa-sun"></i>
+                <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                    <i class="fas fa-sun" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Abhinav Pandey</h1>
-                <h2>Data Science enthusiast & Software Developer</h2>
-                <p>Transforming data into meaningful insights.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn primary-btn">View Projects</a>
-                    <a href="#contact" class="btn secondary-btn">Contact Me</a>
+    <main>
+        <section id="home" class="hero" aria-labelledby="hero-title">
+            <div class="hero-mesh" aria-hidden="true"></div>
+            <div class="container hero-inner">
+                <div class="hero-content reveal">
+                    <p class="eyebrow"><span class="status-dot"></span> OPEN TO OPPORTUNITIES <span class="eyebrow-line"></span> INDIA</p>
+                    <h1 id="hero-title">Abhinav<br><span>Pandey</span></h1>
+                    <p class="hero-role"><span class="role-prefix">I am a</span> <span id="typed-role">Data Science Enthusiast</span><span class="typing-caret" aria-hidden="true"></span></p>
+                    <p class="hero-intro">Turning complex data into clear ideas, useful products, and intelligent experiences.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn primary-btn">View Projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <a href="AbhinavPandey_Resume.pdf" class="btn secondary-btn" download="Abhinav_Resume.pdf"><i class="fas fa-download" aria-hidden="true"></i> Download Resume</a>
+                    </div>
+                    <div class="hero-socials" aria-label="Social links">
+                        <a href="https://github.com/Abhinav2656" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/abhinav-pandey-613648180/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/Abhinav18353061" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
                 </div>
+                <div class="hero-visual reveal" aria-hidden="true">
+                    <div class="hero-orb orb-one"></div>
+                    <div class="hero-orb orb-two"></div>
+                    <div class="hero-grid"></div>
+                    <div class="hero-code-card">
+                        <div class="code-card-top"><span></span><span></span><span></span><small>building.py</small></div>
+                        <pre><code><span class="code-purple">class</span> <span class="code-blue">Ideas</span>:
+  <span class="code-purple">def</span> <span class="code-yellow">transform</span>(data):
+    insight = model.learn(data)
+    <span class="code-purple">return</span> insight <span class="code-green"># make it matter</span></code></pre>
+                    </div>
+                    <div class="visual-label"><span class="visual-label-dot"></span> DATA → INSIGHT → IMPACT</div>
+                </div>
+                <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
             </div>
-            <div class="hero-image">
-                <div class="profile-container">
-                  <div class="profile-img-placeholder">
-                    <div class="orbit-wrapper">
-                      <div class="orbit" id="orbit">
-                        <i class="devicon-python-plain colored" title="Python"></i>
-                        <i class="devicon-c-plain colored" title="C"></i>
-                        <i class="devicon-cplusplus-plain colored" title="C++"></i>
-                        <i class="devicon-java-plain colored" title="Java"></i>
-                        <i class="devicon-flask-original colored" title="Flask"></i>
-                        <i class="devicon-scikitlearn-plain colored" title="Scikit-learn"></i>
-                        <i class="devicon-matplotlib-plain colored" title="Matplotlib"></i>
-                        <i class="devicon-pandas-original colored" title="Pandas"></i>
-                        <i class="devicon-numpy-original colored" title="NumPy"></i>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>                            
-        </div>
-    </section>
+        </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="about-img-placeholder" ><img src="Self2.png" alt=""></div>
+        <section id="about" class="about section-block" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">A LITTLE ABOUT ME</p>
+                    <h2 id="about-title" class="section-title">Curious by nature.<br><span>Driven by what's possible.</span></h2>
                 </div>
-                <div class="about-text">
-                    <p>Hello! I'm Abhinav Pandey, a passionate learner, data science enthusiast and developer with basic knowlegde in machine learning, data analysis, and software development. My journey in computer science began with a fascination for how data can solve complex problems.</p>
-                    <p>I specialize in developing data-driven solutions that help businesses make informed decisions. With a strong foundation in both theoretical concepts and practical applications, I strive to bridge the gap between raw data and actionable insights.</p>
-                    <p>When I'm not coding or analyzing data, you can find me exploring the latest advancements in AI, contributing to open-source projects, or playing games.</p>
-                    <div class="about-details">
-                        <div class="detail">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Based in Jamshedpur, India</span>
-                        </div>
-                        <div class="detail">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>Computer Science Engineer, Bangalore (Currently in 6th Sem)</span>
-                        </div>
-                        <div class="detail">
-                            <i class="fas fa-briefcase"></i>
-                            <span>Fresher (Open to Opportunities)</span>
-                        </div>
+                <div class="about-content">
+                    <div class="about-image reveal">
+                        <div class="about-img-frame"><img src="Self2.png" alt="Abhinav Pandey"></div>
+                        <div class="image-caption"><span>FIG. 01</span> ALWAYS LEARNING</div>
                     </div>
-                    <a href="AbhinavPandey_Resume.pdf" class="btn primary-btn" download="Abhinav_Resume.pdf">Download Resume</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">My Skills</h2>
-            <div class="skills-categories">
-                <div class="skill-category">
-                    <h3>Programming Languages</h3>
-                    <div class="skills-grid">
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fab fa-python"></i></div>
-                            <h4>Python</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 45%"></div>
-                            </div>
+                    <div class="about-text reveal">
+                        <p>Hello! I'm Abhinav Pandey, a passionate learner, data science enthusiast and developer with basic knowledge in machine learning, data analysis, and software development. My journey in computer science began with a fascination for how data can solve complex problems.</p>
+                        <p>I enjoy developing data-driven solutions that help people make informed decisions—bridging the gap between raw data and actionable insights through thoughtful engineering.</p>
+                        <p>When I'm not coding or exploring AI, you can find me contributing to open-source projects or playing games.</p>
+                        <div class="about-details">
+                            <div class="detail"><i class="fas fa-location-dot" aria-hidden="true"></i><span>Jamshedpur, India</span></div>
+                            <div class="detail"><i class="fas fa-graduation-cap" aria-hidden="true"></i><span>Computer Science Engineer, Bangalore</span></div>
+                            <div class="detail"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Fresher · Open to opportunities</span></div>
                         </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fas fa-code"></i></div>
-                            <h4>C/C++</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 75%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fab fa-js"></i></div>
-                            <h4>JavaScript</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 40%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fas fa-database"></i></div>
-                            <h4>SQL/PostgresSQL</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 60%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Data Science & ML</h3>
-                    <div class="skills-grid">
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fas fa-brain"></i></div>
-                            <h4>Machine Learning</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 60%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
-                            <h4>Data Visualization</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
-                            <h4>Deep Learning</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 75%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fas fa-project-diagram"></i></div>
-                            <h4>Data Analysis</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Tools & Frameworks</h3>
-                    <div class="skills-grid">
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fab fa-aws"></i></div>
-                            <h4>AWS</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 60%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fab fa-docker"></i></div>
-                            <h4>Docker</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 45%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fas fa-fire"></i></div>
-                            <h4>TensorFlow/PyTorch</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 65%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon"><i class="fab fa-github"></i></div>
-                            <h4>Git/GitHub</h4>
-                            <div class="skill-bar">
-                                <div class="skill-progress" style="width: 80%"></div>
-                            </div>
-                        </div>
+                        <a href="AbhinavPandey_Resume.pdf" class="text-link" download="Abhinav_Resume.pdf">More about my journey <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Work Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-date">Oct - Nov 2024</div>
-                    <div class="timeline-content">
+        <section id="skills" class="skills section-block" aria-labelledby="skills-title">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">MY TOOLKIT</p>
+                    <h2 id="skills-title" class="section-title">Skills &amp; technologies</h2>
+                </div>
+                <div class="skills-categories">
+                    <article class="skill-category reveal">
+                        <div class="category-heading"><span class="category-index">01</span><h3>Languages</h3></div>
+                        <div class="skills-grid">
+                            <span class="skill-tag"><i class="devicon-python-plain colored" aria-hidden="true"></i> Python</span>
+                            <span class="skill-tag"><i class="devicon-c-plain colored" aria-hidden="true"></i> C</span>
+                            <span class="skill-tag"><i class="devicon-cplusplus-plain colored" aria-hidden="true"></i> C++</span>
+                            <span class="skill-tag"><i class="devicon-javascript-plain colored" aria-hidden="true"></i> JavaScript</span>
+                            <span class="skill-tag"><i class="devicon-java-plain colored" aria-hidden="true"></i> Java</span>
+                            <span class="skill-tag"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i> SQL / PostgreSQL</span>
+                        </div>
+                    </article>
+                    <article class="skill-category reveal">
+                        <div class="category-heading"><span class="category-index">02</span><h3>ML / Data</h3></div>
+                        <div class="skills-grid">
+                            <span class="skill-tag"><i class="devicon-scikitlearn-plain colored" aria-hidden="true"></i> Machine Learning</span>
+                            <span class="skill-tag"><i class="devicon-pandas-original colored" aria-hidden="true"></i> Data Analysis</span>
+                            <span class="skill-tag"><i class="devicon-numpy-original colored" aria-hidden="true"></i> NumPy</span>
+                            <span class="skill-tag"><i class="devicon-matplotlib-plain colored" aria-hidden="true"></i> Data Visualization</span>
+                            <span class="skill-tag"><i class="fas fa-brain" aria-hidden="true"></i> Deep Learning</span>
+                            <span class="skill-tag"><i class="fas fa-chart-line" aria-hidden="true"></i> NLP</span>
+                        </div>
+                    </article>
+                    <article class="skill-category reveal">
+                        <div class="category-heading"><span class="category-index">03</span><h3>Tools</h3></div>
+                        <div class="skills-grid">
+                            <span class="skill-tag"><i class="devicon-flask-original" aria-hidden="true"></i> Flask</span>
+                            <span class="skill-tag"><i class="devicon-tensorflow-original colored" aria-hidden="true"></i> TensorFlow</span>
+                            <span class="skill-tag"><i class="devicon-pytorch-original colored" aria-hidden="true"></i> PyTorch</span>
+                            <span class="skill-tag"><i class="devicon-docker-plain colored" aria-hidden="true"></i> Docker</span>
+                            <span class="skill-tag"><i class="devicon-amazonwebservices-plain-wordmark colored" aria-hidden="true"></i> AWS</span>
+                            <span class="skill-tag"><i class="devicon-git-plain colored" aria-hidden="true"></i> Git / GitHub</span>
+                            <span class="skill-tag"><i class="devicon-jupyter-plain colored" aria-hidden="true"></i> Jupyter</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="experience section-block" aria-labelledby="experience-title">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">WHERE I'VE BEEN</p>
+                    <h2 id="experience-title" class="section-title">Experience</h2>
+                </div>
+                <article class="experience-card reveal">
+                    <div class="experience-date"><span>OCT — NOV</span><strong>2024</strong></div>
+                    <div class="experience-copy">
+                        <p class="eyebrow">INTERNSHIP</p>
                         <h3>Data Science Intern</h3>
-                        <h4>Extion Infotech, Bangalore</h4>
-                        <p>Developed and optimized machine learning models, improving predictive accuracy by 20%. Conducted data preprocessing, feature engineering, and model evaluation using Python, Pandas, and Scikit-learn. Collaborated in a team to implement AI-driven solutions for business analytics and decision-making.</p>
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>TensorFlow</span>
-                            <span>Scikit-Learn</span>
-                            <span>Big Data</span>
-                        </div>
+                        <h4>Extion Infotech <span>·</span> Bangalore</h4>
+                        <p>Developed and optimized machine learning models, improving predictive accuracy by 20%. Conducted data preprocessing, feature engineering, and model evaluation using Python, Pandas, and Scikit-learn. Collaborated with a team to implement AI-driven solutions for business analytics and decision-making.</p>
+                        <div class="tags"><span>Python</span><span>TensorFlow</span><span>Scikit-learn</span><span>Big Data</span></div>
                     </div>
-                </div>
+                    <span class="experience-mark" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i></span>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            <div class="education-grid">
-                <div class="education-item">
-                    <div class="education-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="education-details">
-                        <h3>Bachelor of Engineering in Computer Science</h3>
-                        <h4>R V Institute of Technology and Management</h4>
-                        <p class="education-date">2022 - 2026(Active)</p>
-                        <p>Core courses in algorithms, data structures, database management systems, and software engineering.</p>
-                    </div>
+        <section id="education" class="education section-block" aria-labelledby="education-title">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">THE FOUNDATIONS</p>
+                    <h2 id="education-title" class="section-title">Education</h2>
                 </div>
-                <div class="education-item">
-                    <div class="education-icon">
-                        <i class="fas fa-school"></i>
-                    </div>
-                    <div class="education-details">
-                        <h3>Higher Secondary Education (Class 12)</h3>
-                        <h4>Rajendra Vidyalaya, Jamshedpur/Jharkhand</h4>
-                        <p class="education-date">2020 - 2022</p>
-                        <p>Completed Class 12 with Physics, Chemistry, and Mathematics as core subjects and Computer Science in selective. Scored 87.5%.</p>
-                    </div>                    
-                </div>
-                <div class="education-item">
-                    <div class="education-icon">
-                        <i class="fas fa-certificate"></i>
-                    </div>
-                    <div class="education-details">
-                        <h3>Certifications</h3>
-                        <ul>
-                            <li>100 Days of Code: The Complete Python Pro Bootcamp - Udemy</li>
-                            <li>Master Data Science in Python - Great Learning</li>
-                            <li>React JS For Beginners - Udemy</li>
-                        </ul>
-                    </div>
+                <div class="education-grid">
+                    <article class="education-item reveal">
+                        <span class="education-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                        <div class="education-details"><p class="education-date">2022 — 2026 · IN PROGRESS</p><h3>Bachelor of Engineering in Computer Science</h3><h4>R V Institute of Technology and Management</h4><p>Core courses in algorithms, data structures, database management systems, and software engineering.</p></div>
+                    </article>
+                    <article class="education-item reveal">
+                        <span class="education-icon"><i class="fas fa-school" aria-hidden="true"></i></span>
+                        <div class="education-details"><p class="education-date">2020 — 2022</p><h3>Higher Secondary Education (Class 12)</h3><h4>Rajendra Vidyalaya, Jamshedpur</h4><p>Physics, Chemistry, Mathematics, and Computer Science. Scored 87.5%.</p></div>
+                    </article>
+                    <article class="education-item reveal">
+                        <span class="education-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span>
+                        <div class="education-details"><p class="education-date">CONTINUOUS LEARNING</p><h3>Certifications</h3><ul><li>100 Days of Code: Python Pro Bootcamp — Udemy</li><li>Master Data Science in Python — Great Learning</li><li>React JS For Beginners — Udemy</li></ul></div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-filter">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="ml">Machine Learning</button>
-                <button class="filter-btn" data-filter="data-viz">Data Visualization</button>
-                <button class="filter-btn" data-filter="web">Web Development</button>
+        <section id="projects" class="projects section-block" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="section-heading projects-heading reveal">
+                    <div><p class="eyebrow">SELECTED WORK · 2024—26</p><h2 id="projects-title" class="section-title">Things I've built<span class="accent-period">.</span></h2></div>
+                    <p class="projects-intro">A collection of experiments, useful tools, and data-led ideas.</p>
+                </div>
+                <div class="projects-filter reveal" role="group" aria-label="Filter projects">
+                    <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">ML</button>
+                    <button class="filter-btn" type="button" data-filter="data-viz" aria-pressed="false">Data Viz</button>
+                    <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+                </div>
+                <div class="projects-grid">
+                    <article class="project-card project-featured reveal" data-category="ml">
+                        <div class="project-art art-vision"><span class="art-kicker">COMPUTER VISION · 01</span><i class="fas fa-eye" aria-hidden="true"></i><span class="art-orbit"></span></div>
+                        <div class="project-content"><p class="project-type">REAL-TIME AI</p><h3>Drowsiness Detection System</h3><p>A real-time driver monitoring system that detects drowsiness and yawning with computer vision, then provides visual and audio alerts.</p><div class="tags"><span>Python / OpenCV</span><span>Scikit-learn</span><span>Flask</span><span>Computer Vision</span></div><div class="project-links"><a href="https://github.com/Abhinav2656/Drowsiness_Detection_System" class="project-link" target="_blank" rel="noopener noreferrer">View code <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
+                    </article>
+                    <article class="project-card reveal" data-category="ml">
+                        <div class="project-art art-models"><span class="art-kicker">MODEL LAB · 02</span><i class="fas fa-cubes-stacked" aria-hidden="true"></i><span class="art-spark">✳</span></div>
+                        <div class="project-content"><p class="project-type">MACHINE LEARNING</p><h3>AI-ML Analysis Projects</h3><p>A hands-on collection of supervised, unsupervised, deep learning, and NLP projects solving practical problems.</p><div class="tags"><span>Scikit-learn</span><span>Python</span><span>Jupyter</span></div><div class="project-links"><a href="https://github.com/Abhinav2656/AI-ML-Analysis-Projects" class="project-link" target="_blank" rel="noopener noreferrer">View code <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
+                    </article>
+                    <article class="project-card reveal" data-category="ml">
+                        <div class="project-art art-image"><span class="art-kicker">GENERATIVE AI · 03</span><i class="fas fa-image" aria-hidden="true"></i><span class="image-sun"></span></div>
+                        <div class="project-content"><p class="project-type">VISION + LANGUAGE</p><h3>Image to Text Converter</h3><p>Turns an image into a descriptive scenario, then creates a playful, related story using generative AI APIs.</p><div class="tags"><span>Python</span><span>Streamlit</span><span>Cohere API</span><span>Hugging Face</span></div><div class="project-links"><a href="https://github.com/Abhinav2656/Image_To_Text_Converter" class="project-link" target="_blank" rel="noopener noreferrer">Code <i class="fas fa-arrow-up-right-from-square"></i></a><a href="https://imagetotextconvertergit-86eg5ksy97uxs8l3xepd9v.streamlit.app/" class="project-link" target="_blank" rel="noopener noreferrer">Live demo <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
+                    </article>
+                    <article class="project-card reveal" data-category="data-viz">
+                        <div class="project-art art-data"><span class="art-kicker">DATA STORIES · 04</span><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="chart-line"></span></div>
+                        <div class="project-content"><p class="project-type">DATA EXPLORATION</p><h3>Data Science Projects</h3><p>Exploratory analysis, machine learning, and AI-driven insights across a variety of datasets and problem spaces.</p><div class="tags"><span>Python</span><span>Pandas / NumPy</span><span>Matplotlib</span><span>Scikit-learn</span></div><div class="project-links"><a href="https://github.com/Abhinav2656/Data_Science_Projects" class="project-link" target="_blank" rel="noopener noreferrer">View code <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
+                    </article>
+                    <article class="project-card reveal" data-category="web">
+                        <div class="project-art art-web"><span class="art-kicker">PERSONAL SITE · 05</span><div class="browser-frame"><span></span><span></span><span></span><div class="browser-content"><b>AP.</b><i></i><i></i><i></i></div></div></div>
+                        <div class="project-content"><p class="project-type">WEB DEVELOPMENT</p><h3>My Portfolio Website</h3><p>A responsive portfolio showcasing projects, experience, and a direct way to get in touch.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://github.com/Abhinav2656/Portfolio" class="project-link" target="_blank" rel="noopener noreferrer">Code <i class="fas fa-arrow-up-right-from-square"></i></a><a href="https://portfolio-sepia-pi-85.vercel.app/" class="project-link" target="_blank" rel="noopener noreferrer">Live demo <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
+                    </article>
+                    <article class="project-card project-legal reveal" data-category="ml">
+                        <div class="project-art art-legal"><span class="art-kicker">RETRIEVAL AUGMENTED GENERATION · 06</span><i class="fas fa-scale-balanced" aria-hidden="true"></i><span class="legal-lines"></span></div>
+                        <div class="project-content"><p class="project-type">AI · LEGAL TECH</p><h3>AI-Powered Legal Document Analysis Tool</h3><p>A document analysis experience built to make legal information easier to search and understand, powered by retrieval-augmented generation.</p><div class="tags"><span>Python</span><span>Flask</span><span>Gemini</span><span>PostgreSQL</span><span>RAG</span></div><div class="project-links"><span class="project-link project-status"><i class="fas fa-code-branch" aria-hidden="true"></i> Project concept</span></div></div>
+                    </article>
+                    <article class="project-card reveal" data-category="ml">
+                        <div class="project-art art-airmath"><span class="art-kicker">GESTURE RECOGNITION · 07</span><i class="fas fa-hand" aria-hidden="true"></i><span class="math-symbol">∑</span></div>
+                        <div class="project-content"><p class="project-type">COMPUTER VISION</p><h3>AirMath Gesture-Based Air Calculator</h3><p>Draw digits in the air using hand gestures, then recognize and calculate in real time with computer vision and AI.</p><div class="tags"><span>Python</span><span>React</span><span>OpenCV</span><span>Gemini API</span></div><div class="project-links"><a href="https://github.com/Abhinav2656/AirMath" class="project-link" target="_blank" rel="noopener noreferrer">View code <i class="fas fa-arrow-up-right-from-square"></i></a></div></div>
+                    </article>
+                </div>
+                <div class="projects-more reveal"><a href="https://github.com/Abhinav2656?tab=repositories" class="text-link" target="_blank" rel="noopener noreferrer">More on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a></div>
             </div>
-            <div class="projects-grid">
-                <div class="project-card" data-category="ml">
-                    <div class="project-image">
-                        <div class="project-img-placeholder"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Drowsiness Detection System</h3>
-                        <p>The Driver Monitoring System is a real-time AI-based application that detects driver drowsiness and yawning using computer vision techniques. It leverages OpenCV, Dlib, and Flask to process video feeds and provide visual and auditory alerts when signs of fatigue are detected.</p>
-                        <div class="tags">
-                            <span>Python(OpenCV)</span>
-                            <span>Scikit-Learn</span>
-                            <span>Flask</span>
-                            <span>Computer Vision</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Abhinav2656/Drowsiness_Detection_System" class="btn small-btn"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="ml">
-                    <div class="project-image">
-                        <div class="project-img-placeholder"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3>AI-ML Analysis Projects</h3>
-                        <p>This repo contains a collection of machine learning and deep learning projects focused on solving real-world problems using various supervised, unsupervised, and NLP techniques. Whether you're a beginner looking to explore ML or a developer aiming to implement these in production, this repository is a great starting point.
-                        </p>
-                        <div class="tags">
-                            <span>Scikit-Learn</span>
-                            <span>Python</span>
-                            <span>Machine Learning Algorithms</span>
-                            <span>Jupyter Notebook</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Abhinav2656/AI-ML-Analysis-Projects" class="btn small-btn"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="ml">
-                    <div class="project-image">
-                        <div class="project-img-placeholder"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Image to Text Converter</h3>
-                        <p>This tool takes an image as an input and generates a scenario which is nothing but a small description of the image that is generated. Further more the tool generates a random story based on the small description that is generated early than this. The story generated is related to the generated scenario which is very random.</p>
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>StreamLit</span>
-                            <span>Cohere API</span>
-                            <span>HuggingFace API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Abhinav2656/Image_To_Text_Converter" class="btn small-btn"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://imagetotextconvertergit-86eg5ksy97uxs8l3xepd9v.streamlit.app/" class="btn small-btn"><i class="fas fa-external-link-alt"></i> Demo</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="data-viz">
-                    <div class="project-image">
-                        <div class="project-img-placeholder"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Data Science Projects</h3>
-                        <p>This repository contains various data science projects covering exploratory data analysis, machine learning, and AI-driven insights. Each project focuses on a unique dataset and problem statement, utilizing different libraries and techniques to derive meaningful conclusions.</p>
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>Pandas/Numpy/Matplotlib</span>
-                            <span>Scikit-Learn</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Abhinav2656/Data_Science_Projects" class="btn small-btn"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="web">
-                    <div class="project-image">
-                        <div class="project-img-placeholder"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3>My Portfolio Website</h3>
-                        <p>This is a fully responsive, modern, and animated website to showcase my skills, projects, resume, and contact details.</p>
-                        <div class="tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Abhinav2656/Portfolio" class="btn small-btn"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://portfolio-sepia-pi-85.vercel.app/" class="btn small-btn"><i class="fas fa-external-link-alt"></i> Demo</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card" data-category="ml">
-                    <div class="project-image">
-                        <div class="project-img-placeholder"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3>AirMath Gesture-Based Air Calculator</h3>
-                        <p>AirMath is a computer vision-based calculator that lets you draw digits in the air using hand gestures, processes the input using AI, and performs mathematical calculations—all in real time.</p>
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>React</span>
-                            <span>OpenCV</span>
-                            <span>Gemini API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Abhinav2656/AirMath" class="btn small-btn"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="projects-more">
-                <a href="https://github.com/Abhinav2656?tab=repositories" class="btn secondary-btn">View All Projects</a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>Let's Connect</h3>
-                    <p>Feel free to reach out for collaborations, opportunities, or just a chat about data science and technology!</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <span>abhinavpandey1037@gmail.com</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <span>+91 6299494279</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Bangalore, India</span>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/abhinav-pandey-613648180/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/Abhinav2656" class="social-link"><i class="fab fa-github" target="_blank" rel="noopener noreferrer"></i></a>
-                        <a href="https://x.com/Abhinav18353061" class="social-link"><i class="fab fa-twitter" target="_blank" rel="noopener noreferrer"></i></a>
-                    </div>
+        <section id="contact" class="contact section-block" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <p class="eyebrow">HAVE A GOOD ONE IN MIND?</p>
+                    <h2 id="contact-title" class="section-title">Let's make it<br><span>happen.</span></h2>
                 </div>
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <div class="contact-container">
+                    <div class="contact-info reveal">
+                        <h3>Say hello<span class="accent-period">.</span></h3>
+                        <p>Open to collaborations, opportunities, or just a conversation about data science and technology.</p>
+                        <div class="contact-details">
+                            <div class="contact-item"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:abhinavpandey1037@gmail.com">abhinavpandey1037@gmail.com</a></div>
+                            <div class="contact-item"><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+916299494279">+91 6299494279</a></div>
+                            <div class="contact-item"><i class="fas fa-location-dot" aria-hidden="true"></i><span>Bangalore, India</span></div>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/abhinav-pandey-613648180/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://github.com/Abhinav2656" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://x.com/Abhinav18353061" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
-                        
-                        <div id="response-message" style="display: none; margin-top: 20px; color: green; font-weight: 600;"></div>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn primary-btn">Send Message</button>
-                </form>
+                    <form id="contactForm" class="contact-form reveal">
+                        <div class="form-group"><label for="name">Name</label><input type="text" id="name" name="name" placeholder="Your Name" required></div>
+                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="Your Email" required><div id="response-message" style="display: none; margin-top: 20px; color: green; font-weight: 600;"></div></div>
+                        <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="Subject" required></div>
+                        <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" placeholder="Your Message" required></textarea></div>
+                        <button type="submit" class="btn primary-btn">Send Message <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </form>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="footer-content">
-                <div class="footer-logo">
-                    <div class="logo">Abhinav Pandey</div>
-                    <p>Data Science enthusiast & Software Developer</p>
-                </div>
-                <div class="footer-links">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#skills">Skills</a></li>
-                        <li><a href="#experience">Experience</a></li>
-                        <li><a href="#education">Education</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
+                <a class="logo footer-logo" href="#home">AP<span class="logo-dot">.</span><p>Data science, software, and everything in between.</p></a>
+                <div class="footer-links"><p class="eyebrow">EXPLORE</p><ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div>
+                <div class="footer-note"><p class="eyebrow">BASED IN INDIA</p><p>Designed and built with curiosity.</p><a href="#home" class="back-top">Back to top ↑</a></div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Abhinav Pandey. All Rights Reserved.</p>
-                <p>Designed with <i class="fas fa-heart"></i> by Abhinav Pandey</p>
-            </div>
+            <div class="footer-bottom"><span>© 2026 Abhinav Pandey</span><span>Made with intent <i class="fas fa-heart" aria-hidden="true"></i></span></div>
         </div>
     </footer>
-
     <script src="script.js"></script>
 </body>
 </html>
