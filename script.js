@@ -6,7 +6,10 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (mobileMenuBtn) {
         mobileMenuBtn.addEventListener('click', function() {
-            nav.classList.toggle('active');
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+            nav.classList.toggle('active', !isExpanded);
+            this.setAttribute('aria-expanded', String(!isExpanded));
+            this.setAttribute('aria-label', isExpanded ? 'Open navigation' : 'Close navigation');
         });
     }
     
@@ -16,76 +19,77 @@ document.addEventListener('DOMContentLoaded', function() {
     
     filterButtons.forEach(button => {
         button.addEventListener('click', function() {
-            // Remove active class from all buttons
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            
-            // Add active class to clicked button
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-pressed', 'false');
+            });
+
             this.classList.add('active');
+            this.setAttribute('aria-pressed', 'true');
             
             const filterValue = this.getAttribute('data-filter');
             
             projectCards.forEach(card => {
-                if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-                    card.style.display = 'block';
+                const categories = card.getAttribute('data-category').split(/\s+/);
+                if (filterValue === 'all' || categories.includes(filterValue)) {
+                    card.hidden = false;
                 } else {
-                    card.style.display = 'none';
+                    card.hidden = true;
                 }
             });
         });
     });
-    
-    // Animation on scroll
-    function animateOnScroll() {
-        const sections = document.querySelectorAll('section');
-        
-        sections.forEach(section => {
-            const sectionPosition = section.getBoundingClientRect().top;
-            const screenPosition = window.innerHeight / 1.3;
-            
-            if (sectionPosition < screenPosition) {
-                section.classList.add('fade-in');
-                
-                // Add animations to specific elements in visible sections
-                const items = section.querySelectorAll('.timeline-item, .skill-item, .education-item, .project-card');
-                items.forEach((item, index) => {
-                    setTimeout(() => {
-                        item.classList.add('slide-up');
-                    }, 150 * index);
-                });
-            }
-        });
+
+    // Reveal elements once as they enter the viewport.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && revealItems.length) {
+        document.body.classList.add('reveal-enabled');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+        revealItems.forEach(item => revealObserver.observe(item));
     }
-    
-    // Run animation check on load and scroll
-    window.addEventListener('scroll', animateOnScroll);
-    animateOnScroll(); // Run once on page load
-    
-    // Skill bar animation
-    function animateSkillBars() {
-        const skillBars = document.querySelectorAll('.skill-progress');
-        
-        skillBars.forEach(bar => {
-            const width = bar.style.width;
-            bar.style.width = '0';
-            
-            setTimeout(() => {
-                bar.style.width = width;
-            }, 500);
-        });
-    }
-    
-    // Initialize skill bar animation when skills section is visible
-    const skillsSection = document.getElementById('skills');
-    
-    if (skillsSection) {
-        const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
-                animateSkillBars();
-                observer.disconnect(); // Only run once
+
+    // Cycle through the hero roles with a lightweight typewriter effect.
+    const typedRole = document.getElementById('typed-role');
+    if (typedRole && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const roles = ['Backend Systems', 'AI Workflows', 'Reliable Services'];
+        let roleIndex = 0;
+        let characterIndex = roles[0].length;
+        let deleting = true;
+
+        function typeNextCharacter() {
+            const currentRole = roles[roleIndex];
+            typedRole.textContent = currentRole.slice(0, characterIndex);
+
+            if (deleting) {
+                characterIndex -= 1;
+                if (characterIndex < 0) {
+                    deleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    characterIndex = 0;
+                    window.setTimeout(typeNextCharacter, 350);
+                    return;
+                }
+            } else {
+                characterIndex += 1;
+                if (characterIndex > roles[roleIndex].length) {
+                    deleting = true;
+                    window.setTimeout(typeNextCharacter, 1600);
+                    return;
+                }
             }
-        });
-        
-        observer.observe(skillsSection);
+
+            window.setTimeout(typeNextCharacter, deleting ? 38 : 72);
+        }
+
+        window.setTimeout(typeNextCharacter, 1800);
     }
     
     // Smooth scrolling for anchor links
@@ -99,6 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (targetId === '#') return;
             
             const targetElement = document.querySelector(targetId);
+            if (!targetElement) return;
             
             window.scrollTo({
                 top: targetElement.offsetTop - 80, // Account for fixed header
@@ -108,6 +113,8 @@ document.addEventListener('DOMContentLoaded', function() {
             // Close mobile menu if open
             if (nav.classList.contains('active')) {
                 nav.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.setAttribute('aria-label', 'Open navigation');
             }
         });
     });
@@ -202,14 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Header scroll effect
     function updateHeader() {
         const header = document.querySelector('header');
-        
-        if (window.scrollY > 100) {
-            header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
-            header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
-        } else {
-            header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-            header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
-        }
+        if (header) header.classList.toggle('scrolled', window.scrollY > 16);
     }
     
     window.addEventListener('scroll', updateHeader);
@@ -220,24 +220,30 @@ document.addEventListener('DOMContentLoaded', function() {
 
 document.addEventListener('DOMContentLoaded', function () {
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
-    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
     const savedTheme = localStorage.getItem('theme');
     const root = document.documentElement;
   
     if (savedTheme) {
       root.setAttribute('data-theme', savedTheme);
-    } else if (prefersDarkScheme.matches) {
-      root.setAttribute('data-theme', 'dark');
     } else {
-      root.setAttribute('data-theme', 'light');
+      root.setAttribute('data-theme', 'dark');
     }
-  
+
+    function updateThemeToggleLabel() {
+        if (!themeToggleBtn) return;
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    updateThemeToggleLabel();
+
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', function () {
             const currentTheme = root.getAttribute('data-theme');
             const newTheme = currentTheme === 'light' ? 'dark' : 'light';
             root.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
+            updateThemeToggleLabel();
         });
     }
 });
