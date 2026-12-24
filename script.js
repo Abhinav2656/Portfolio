@@ -30,7 +30,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const filterValue = this.getAttribute('data-filter');
             
             projectCards.forEach(card => {
-                if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                const categories = card.getAttribute('data-category').split(/\s+/);
+                if (filterValue === 'all' || categories.includes(filterValue)) {
                     card.hidden = false;
                 } else {
                     card.hidden = true;
@@ -58,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Cycle through the hero roles with a lightweight typewriter effect.
     const typedRole = document.getElementById('typed-role');
     if (typedRole && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const roles = ['Data Science Enthusiast', 'ML Engineer', 'Software Developer'];
+        const roles = ['Backend Systems', 'AI Workflows', 'Reliable Services'];
         let roleIndex = 0;
         let characterIndex = roles[0].length;
         let deleting = true;
